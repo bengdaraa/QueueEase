@@ -2,7 +2,7 @@
   font-family: Overpass; src: url(/overpass.woff2) format('woff2');
   font-weight: 100 900; font-display: swap;
 }
-
+/* Theme colors & typography */
 :root {
   --ink: #12233f;      /* text, primary buttons */
   --ground: #d5e2f1;   /* page */
