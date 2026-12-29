@@ -1,64 +1,36 @@
 # QueueEase
 
-A virtual queue for walk-in businesses. Customers scan a QR code, get a number on
-their phone, and wait wherever they like. Staff run the line from one screen.
+**QueueEase** is a lightweight, real-time virtual queue management system designed for walk-in businesses such as clinics, cafés, service desks, and retail shops. Customers simply scan a QR code to receive a digital ticket on their phone and wait comfortably anywhere, while staff manage the entire queue from a single, easy-to-use dashboard.
 
-## Run it
+---
 
-You need [Node.js](https://nodejs.org) 20 or newer.
+## Key Features
 
-    npm install
-    npm start
+- **Zero-App Customer Experience:** Customers scan a QR code and track their ticket live in any mobile browser—no downloads or accounts required.
+- **Real-Time Updates:** Powered by Socket.IO, ticket calls, queue positions, and wait estimates update instantaneously across all devices.
+- **Single-Screen Staff Dashboard:** Call the next ticket, manage grace periods, and monitor waiting customers from a clean, PIN-protected interface.
+- **Smart Grace Period & Daily Reset:** Automatically handles no-shows after a configurable grace period and resets queue numbering daily.
+- **Built-In Printable Poster:** Generate a ready-to-print or downloadable QR code poster directly from the dashboard.
+- **Zero-Config Database:** Ships with **PGlite** (PostgreSQL running inside Node.js) for instant local setup, while seamlessly supporting external PostgreSQL servers for production.
 
-Open http://localhost:3000 and create a venue. You land on the staff dashboard.
+---
 
-**Try it with a phone:** connect the phone to the same Wi-Fi, click **QR code** on the
-dashboard and scan it. If the page doesn't open, allow Node.js through the computer's
-firewall. If the address under the QR code is wrong, set `PUBLIC_URL` (below).
+## How It Works
 
-**Try it without a phone:** open the address under the QR code in a private window.
+1. **Owner Setup:** Create a new venue on the home page (`/`) and set a staff PIN.
+2. **Share the QR Code:** Open the printable poster (`/poster/<venue>`) from the dashboard and display it at your entrance.
+3. **Customer Check-In:** Customers scan the QR code to open `/q/<venue>`, take a ticket number, and watch their live status.
+4. **Call & Serve:** Staff log into `/staff/<venue>` using the PIN to call customers one by one. When a ticket is called, the customer's screen turns yellow to immediately grab their attention.
 
-## Pages
+---
 
-| Address | Who | What |
-|---|---|---|
-| `/` | Owner | Create a venue |
-| `/staff/<venue>` | Staff | Dashboard, opened with the PIN |
-| `/poster/<venue>` | Staff | QR code to print or download |
-| `/q/<venue>` | Customer | Take a ticket and follow it live |
+## Getting Started
 
-## Settings
+### Prerequisites
+- [Node.js](https://nodejs.org) **20** or newer
 
-All optional, set as environment variables.
+### Installation & Local Run
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `DATABASE_URL` | built-in database in `./data` | PostgreSQL server to use |
-| `GRACE_MINUTES` | `5` | Time to arrive after being called. Use `0.5` for a demo |
-| `PUBLIC_URL` | detected | Address used in the QR code |
-| `SESSION_SECRET` | random | Keeps staff logged in across restarts |
-| `PORT` | `3000` | |
-
-In PowerShell: `$env:GRACE_MINUTES = "0.5"; npm start`
-
-The built-in database is PGlite, which is PostgreSQL running inside Node. It uses the same
-SQL and schema as a PostgreSQL server.
-
-## Files
-
-| File | Contents |
-|---|---|
-| `queue.js` | All queue rules: tickets, wait estimate, grace period, daily reset |
-| `server.js` | REST API, live updates (Socket.IO), staff login, QR code |
-| `db.js`, `schema.sql` | Database connection and tables |
-| `public/` | The pages, in plain HTML, CSS and JavaScript |
-| `test/` | Tests, named after the test cases in the report |
-
-## Test
-
-    npm test
-
-## Deploy to Render
-
-Push this folder to GitHub, then in Render choose **New > Blueprint** and select the
-repository. `render.yaml` sets up the web service and the database.
+1. Install dependencies:
+   ```bash
+   npm install
