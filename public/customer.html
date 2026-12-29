@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your ticket</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="offline" class="offline" role="status" hidden>Reconnecting. Your place in line is safe.</div>
+  <main class="narrow">
+    <h1 id="venue" dir="auto"></h1>
+
+    <section id="join" hidden>
+      <div class="ticket">
+        <div class="top"><p id="intake"></p></div>
+        <div class="tear"></div>
+        <dl>
+          <div><dt>People in line</dt><dd id="line"></dd></div>
+          <div><dt>Estimated wait</dt><dd id="joinWait"></dd></div>
+        </dl>
+      </div>
+    </section>
+    <button id="joinButton" class="big" hidden>Take a ticket</button>
+
+    <div id="turn" class="turn" role="alert" hidden>
+      <h1>Your turn</h1>
+      <p>Please head to the counter. Your place is held for <strong id="grace"></strong></p>
+    </div>
+
+    <section id="mine" class="ticket" hidden>
+      <div class="top"><p>Your number</p><div id="number" class="number"></div></div>
+      <div class="tear" id="tear"></div>
+      <dl id="facts" aria-live="polite">
+        <div><dt>Ahead of you</dt><dd id="ahead"></dd></div>
+        <div><dt>Now serving</dt><dd id="serving"></dd></div>
+        <div><dt>Estimated wait</dt><dd id="wait"></dd></div>
+      </dl>
+    </section>
+
+    <p id="hint"></p>
+    <p id="error" class="error" role="alert"></p>
+    <button id="sound" hidden>Turn on the sound alert</button>
+    <button id="leave" class="quiet" hidden>Leave the queue</button>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/customer.js"></script>
+</body>
+</html>

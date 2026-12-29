@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QueueEase: set up your queue</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="narrow">
+    <div>
+      <h1>Set up a queue for your walk-ins</h1>
+      <p>Customers scan a QR code at your door, get a number on their phone, and wait wherever they like.</p>
+    </div>
+    <form id="setup">
+      <label>Venue name <input name="name" maxlength="80" required dir="auto" autocomplete="organization"></label>
+      <label>Average time per customer, in minutes
+        <input name="avgServiceMins" type="number" min="1" max="240" value="15" required></label>
+      <div class="pair">
+        <label>Opens <input name="opensAt" type="time" value="09:00" required></label>
+        <label>Closes <input name="closesAt" type="time" value="21:00" required></label>
+      </div>
+      <label>Staff PIN <small>4 to 8 digits. Staff need it to open the dashboard.</small>
+        <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" title="4 to 8 digits"
+          autocomplete="new-password" required></label>
+      <p id="error" class="error" role="alert"></p>
+      <button class="big">Create queue</button>
+    </form>
+  </main>
+  <script type="module">
+    import { $, post, run } from '/common.js';
+    $('setup').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target));
+      body.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      run(e.submitter, async () => {
+        const { slug } = await post('/api/venues', body);
+        await post(`/api/v/${slug}/login`, { pin: body.pin });
+        location.href = `/staff/${slug}`;
+      });
+    });
+  </script>
+</body>
+</html>

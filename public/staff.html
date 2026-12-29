@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="offline" class="offline" role="status" hidden>Reconnecting. The numbers below may be out of date.</div>
+
+  <main id="login" class="narrow" hidden>
+    <h1>Staff dashboard</h1>
+    <form id="loginForm">
+      <label>PIN <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+      <button class="big">Open dashboard</button>
+    </form>
+  </main>
+
+  <main id="dash" class="staff" hidden>
+    <header>
+      <h1 id="venue" dir="auto"></h1>
+      <nav>
+        <button id="pause" class="quiet"></button>
+        <a id="poster" class="button quiet">QR code</a>
+        <button id="logout" class="quiet">Log out</button>
+      </nav>
+    </header>
+    <p id="banner" class="banner" role="status" hidden></p>
+
+    <div class="board">
+      <section id="now" class="panel now">
+        <h2 id="nowTitle"></h2>
+        <div id="nowNumber" class="number"></div>
+        <p id="nowEmpty" class="empty"></p>
+        <p id="grace"></p>
+        <button class="big" data-action="call-next">Call next</button>
+        <div class="steps">
+          <button data-action="arrive">Mark arrived</button>
+          <button data-action="complete">Mark completed</button>
+          <button data-action="no-show">No-show</button>
+        </div>
+      </section>
+
+      <div class="side">
+        <section class="panel">
+          <h2 id="waitingTitle"></h2>
+          <ol id="waiting" class="line"></ol>
+        </section>
+        <section class="panel">
+          <h2 id="doneTitle"></h2>
+          <p id="done"></p>
+          <p id="totals"></p>
+        </section>
+      </div>
+    </div>
+
+    <details class="panel">
+      <summary>Venue settings</summary>
+      <form id="settings">
+        <label>Venue name <input name="name" maxlength="80" required dir="auto"></label>
+        <label>Average time per customer, in minutes
+          <small>Used until three customers have been served. After that, estimates use your real times.</small>
+          <input name="avgServiceMins" type="number" min="1" max="240" required></label>
+        <div class="pair">
+          <label>Opens <input name="opensAt" type="time" required></label>
+          <label>Closes <input name="closesAt" type="time" required></label>
+        </div>
+        <button>Save settings</button>
+        <p id="saved" role="status"></p>
+      </form>
+    </details>
+  </main>
+
+  <p id="error" class="error narrow" role="alert"></p>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/staff.js"></script>
+</body>
+</html>
